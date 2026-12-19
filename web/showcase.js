@@ -206,15 +206,6 @@ for (const button of scenarios) {
   });
 }
 
-const pauseModel = document.querySelector('#pause-model');
-pauseModel.addEventListener('click', () => {
-  const job = document.querySelector('#model-job');
-  const paused = job.classList.toggle('paused');
-  const status = job.querySelector('[role=status]');
-  status.className = status.textContent = paused ? 'Paused' : 'Running';
-  pauseModel.textContent = paused ? 'Resume TRELLIS.2' : 'Pause TRELLIS.2';
-});
-
 const redistribute = document.querySelector('#redistribute');
 function showAllocation(distributed) {
   const tools = [

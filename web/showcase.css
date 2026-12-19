@@ -276,7 +276,6 @@ footer {
   margin-top: 10px;
   accent-color: #a589ff;
 }
-.console .paused progress { accent-color: #ffc779 }
 .near-limit progress, .near-limit .line { color: #ffc779; accent-color: #ffc779 }
 @media (max-width: 760px) {
   .scenario:not([hidden]) { grid-template-columns: 1fr; gap: 32px }
