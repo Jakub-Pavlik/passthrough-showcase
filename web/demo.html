@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e16">
+  <title>Passthrough · DottyDefence</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame header-inner">
+      <a class="brand" href="./" aria-label="Passthrough home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>Passthrough</a>
+      <span class="project-name">DottyDefence</span>
+      <nav aria-label="Workspace"><a href="#overview">Overview</a><a href="#tasks">Tasks</a></nav>
+      <span class="demo-tag"><span></span>Demo workspace</span>
+    </div>
+  </header>
+  <main class="frame" id="overview">
+    <section class="page-title">
+      <div><p class="eyebrow">PROJECT WORKSPACE</p><h1>DottyDefence</h1><p class="intro">Agent activity, task progress, and asset handoffs in one place.</p></div>
+      <span class="repo-label">Repository / DottyDefence</span>
+    </section>
+    <div class="overview-grid">
+      <section class="panel progress-panel" aria-labelledby="progress-title">
+        <div class="panel-heading"><h2 id="progress-title">Project progress</h2><span class="muted">Sample sprint</span></div>
+        <div class="progress-summary">
+          <div><strong class="big-number" id="progress-number"></strong><p id="progress-copy"></p></div>
+          <div class="metrics" id="metrics"></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Tasks finished" aria-valuemin="0" aria-valuemax="100" id="progress-track"><div></div></div>
+        <div class="chart-heading"><div><h3>Agent activity</h3><p class="muted">Session updates over the last 7 days</p></div><div class="chart-legend"><span>Codex</span><span>Claude Code</span></div></div>
+        <div class="chart">
+          <svg viewBox="0 0 620 126" preserveAspectRatio="none" role="img" aria-label="Sample activity trends rising across the week for Codex and Claude Code">
+            <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9d83fc" stop-opacity=".36"/><stop offset="1" stop-color="#9d83fc" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 20H620 M0 52H620 M0 84H620 M0 116H620" class="chart-grid"/>
+            <path d="M0 104 C45 104 64 83 103 83 S170 96 207 78 S274 52 310 57 S379 68 413 57 S478 24 517 29 S580 19 620 11 V116 H0Z" fill="url(#area)"/>
+            <path d="M0 104 C45 104 64 83 103 83 S170 96 207 78 S274 52 310 57 S379 68 413 57 S478 24 517 29 S580 19 620 11" class="chart-line codex-line"/>
+            <path d="M0 114 C45 114 66 102 103 102 S174 101 207 103 S272 83 310 82 S377 90 413 79 S480 56 517 65 S583 51 620 46" class="chart-line claude-line"/>
+          </svg>
+          <div class="chart-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+      </section>
+      <section class="panel review-panel" aria-labelledby="review-title">
+        <div class="panel-heading"><h2 id="review-title">Asset handoff</h2><span class="status awaiting" id="review-status"></span></div>
+        <div class="version-path"><strong>slasher.glb</strong><span>v03 → v04</span><small>2 versions · Codex</small></div>
+        <div class="review-body"><h3>Slasher model</h3><p id="review-description"></p><button class="primary" type="button" data-open-task="slasher-review">Compare versions</button></div>
+      </section>
+    </div>
+    <section class="panel tasks-panel" id="tasks" aria-labelledby="tasks-title">
+      <div class="tasks-heading">
+        <div><h2 id="tasks-title">Tasks</h2><p class="muted" id="task-count" aria-live="polite"></p></div>
+        <div class="task-controls">
+          <div class="segments" role="group" aria-label="Task status"></div>
+          <details class="filter"><summary>Filters <span id="filter-count"></span></summary><div class="filter-body" id="filter-body"></div></details>
+        </div>
+      </div>
+      <ul class="task-list" id="task-list"></ul>
+    </section>
+    <footer><span>Passthrough · Demo data</span><button type="button" id="reset-demo" class="text-button">Reset demo</button></footer>
+  </main>
+  <dialog id="task-dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="notice" id="notice" role="status"></div>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
+</body>
+</html>

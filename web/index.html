@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passthrough — Orchestrate your AI agents</title>
+    <meta
+      name="description"
+      content="Explore a prototype for coordinating cloud and local AI agents, tracking queues and reducing repeated context."
+    />
+    <meta property="og:title" content="Passthrough — Orchestrate your AI agents" />
+    <meta
+      property="og:description"
+      content="Try a simulated multi-agent workflow. Turn a roadmap into tasks, answer questions and control the run from desktop or mobile."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://jakub-pavlik.github.io/passthrough-showcase/" />
+    <meta property="og:url" content="https://jakub-pavlik.github.io/passthrough-showcase/" />
+    <meta property="og:image" content="https://jakub-pavlik.github.io/passthrough-showcase/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Passthrough — Orchestrate your AI agents" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script type="module" src="showcase.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <nav class="wrap">
+        <a class="brand" href="#top"><i></i>Passthrough</a>
+        <a class="section" href="#preview">Product preview</a>
+        <a class="section" href="#mobile">Mobile</a>
+        <a class="section" href="#why">Why Passthrough?</a>
+        <a class="section" href="#roadmap">Roadmap</a>
+        <a class="demo" href="demo.html">Open demo <span>↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <canvas id="flow" width="1600" height="1100" aria-hidden="true"></canvas>
+        <div class="copy">
+          <small><b></b> Work in progress</small>
+          <h1>Orchestrate<br /><em>your AI agents.</em></h1>
+          <p>
+            Visualize workflows in real time, coordinate cloud and local models, and optimize context across every agent handoff.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#preview">Try the preview <span>→</span></a>
+            <a href="#workflow">How it works <span>↓</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="preview" aria-label="Interactive product preview">
+        <div class="window">
+          <div class="bar">
+            <div class="lights"></div>
+            <strong>Team invites</strong> <span> / </span> Release 2.0 <small>Simulation</small>
+          </div>
+          <div class="workspace">
+            <aside>
+              <small>Roadmap</small>
+              <ol id="stages"></ol>
+              <a href="#mobile">Switch to phone ↘</a>
+            </aside>
+            <article id="desktop" aria-label="Desktop simulator"></article>
+            <section id="agents" aria-label="Agent queue"></section>
+          </div>
+        </div>
+      </section>
+      <section id="mobile" class="wrap">
+        <div class="intro">
+          <small>Mobile control</small>
+          <h2>Start at your desk.<br>Keep going from your phone.</h2>
+          <p>Waiting in a parked car? Ask Passthrough to add a test, answer a question or pause a run. The phone and desktop previews share the same simulated project on this page.</p>
+          <a href="#preview">Return to desktop ↑</a>
+        </div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="phone-title">Passthrough <small>Simulation</small></div>
+          <section id="handset" aria-label="Phone simulator"></section>
+        </div>
+      </section>
+      <section class="wrap info" id="workflow">
+        <small>How it works</small>
+        <h2>One workflow across AI tools.</h2>
+        <div class="steps">
+          <div>
+            <h3>Multi-model orchestration</h3>
+            <p>Plan a task in ChatGPT, explore alternatives in Grok and pass the result to Claude.
+              The goal is to coordinate cloud tools and local models like Qwen in one workspace.</p>
+          </div>
+          <div>
+            <h3>Real-time visibility</h3>
+            <p>See what’s running, what finished and why a task is waiting. In the simulation above,
+              watch Codex and Claude Code work in parallel before Qwen checks their changes.</p>
+          </div>
+          <div>
+            <h3>Context and token efficiency</h3>
+            <p>Choose what the next agent receives. Compare the full conversation with a focused handoff
+              that keeps the brief, your decisions and the API contract.</p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap info" id="why" aria-labelledby="why-title">
+        <h2 id="why-title">Why use Passthrough?</h2>
+        <div class="controls" role="group" aria-label="Choose a use case">
+          <button aria-controls="local-tools" aria-pressed="true">Local tools</button>
+          <button aria-controls="subscriptions" aria-pressed="false">One subscription won’t cover it?</button>
+        </div>
+        <div class="scenario" id="local-tools">
+          <div>
+            <h3>Building a game? Bring your local models into one terminal.</h3>
+            <p>Follow a level from concept to playable build. TRELLIS.2 creates the ruins in 3D while MusicGen
+              works on the soundtrack. Qwen checks the asset files as soon as the models are ready.</p>
+            <button id="pause-model">Pause TRELLIS.2</button>
+          </div>
+          <div class="window">
+            <div class="bar"><strong>DottyDefence / Local tools</strong><small>Simulation</small></div>
+            <div class="console">
+              <code>❯ &nbsp; Frostgate / Level 04</code>
+              <div class="job" id="model-job">
+                <div class="line"><strong>TRELLIS.2</strong><small class="Running" role="status">Running</small></div>
+                <p>3D props · 6 of 8 meshes</p>
+                <progress value="6" max="8" aria-label="3D props"></progress>
+              </div>
+              <div class="job">
+                <div class="line"><strong>MusicGen</strong><small class="Running">Running</small></div>
+                <p>Soundtrack · 2 of 5 variations</p>
+                <progress value="2" max="5" aria-label="Soundtrack"></progress>
+              </div>
+              <div class="job"><div class="line"><strong>Qwen</strong><small>Queued</small></div>
+                <p>Asset checks · Waiting for TRELLIS.2</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="scenario" id="subscriptions" hidden>
+          <div>
+            <h3>Keep working when one plan is near its limit.</h3>
+            <p>Codex has used 98% of its five-hour allowance. Before upgrading, try moving the two
+              queued tasks to Claude and Gemini. Both have room on your existing plans.</p>
+            <button id="redistribute">Redistribute tasks →</button>
+          </div>
+          <div class="window">
+            <div class="bar"><strong>Connected tools / 5-hour limit</strong><small>Simulation</small></div>
+            <div class="console" aria-live="polite">
+              <code id="queue-summary"></code>
+              <div id="allocation"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap info" id="roadmap">
+        <h2>Passthrough roadmap</h2>
+        <div class="steps">
+          <div>
+            <h3>Now</h3>
+            <p>
+              This interactive showcase previews how Passthrough will work. The desktop app is still in development.
+            </p>
+            <a href="demo.html">Open demo ↗</a>
+          </div>
+          <div>
+            <h3>Next up</h3>
+            <p>
+              The desktop app will automatically assign and reassign tasks to the models best suited
+              to the work. A lightweight web app will let you coordinate tasks and check progress
+              while you’re away from your desk.
+            </p>
+          </div>
+          <div>
+            <h3>Longer term</h3>
+            <p>
+              Track live runs across cloud and local models. Route queued tasks based on available
+              capacity and reduce token usage by passing only the context each model needs.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><i></i>Passthrough</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
